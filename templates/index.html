@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}OptiCrop - Precision Agriculture Optimization Engine{% endblock %}
+
+{% block content %}
+<!-- ID: home Section (Hero Section) -->
+<section id="home" class="hero-section py-5 d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 text-lg-start text-center">
+                <span class="badge bg-success-light text-success fw-bold px-3 py-2 rounded-pill uppercase-badge mb-3">
+                    <i class="bi bi-cpu me-1"></i> Smart Agriculture Technology
+                </span>
+                <h1 class="hero-heading fw-bold text-dark mt-2 mb-3">
+                    Smarter Crop Decisions <br class="d-none d-md-block">Start With Better Data
+                </h1>
+                <p class="lead text-secondary hero-text mb-4 max-width-hero-p mx-auto mx-lg-0">
+                    OptiCrop analyzes vital soil chemistry and environmental metrics using advanced machine learning models 
+                    to recommend the most suitable crop, supporting data-driven crop selection and agricultural planning.
+                </p>
+                <div class="d-flex flex-sm-row flex-column justify-content-center justify-content-lg-start gap-3">
+                    <a class="btn btn-success btn-lg px-4 py-3 rounded-pill shadow-sm" href="#recommendation">
+                        <i class="bi bi-arrow-right-circle me-1"></i> Get Crop Recommendation
+                    </a>
+                    <a class="btn btn-outline-secondary btn-lg px-4 py-3 rounded-pill" href="#how-it-works">
+                        Learn How It Works
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <!-- Premium CSS-based Visual Illustration -->
+                <div class="illustration-container d-flex justify-content-center align-items-center">
+                    <div class="circle-bg"></div>
+                    <div class="data-card p-4 rounded-4 shadow-lg border border-light">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-success p-2 rounded-circle me-3"><i class="bi bi-activity text-white"></i></span>
+                            <div>
+                                <h6 class="mb-0 fw-bold">OptiCrop Predictor</h6>
+                                <small class="text-muted">Real-time analysis</small>
+                            </div>
+                        </div>
+                        <div class="progress-item mb-2">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Soil Nitrogen (N)</span>
+                                <span class="fw-bold text-success">90 mg/kg</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item mb-2">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Soil pH Level</span>
+                                <span class="fw-bold text-success">6.5 (Neutral)</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 46%;" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                            <small class="text-muted">Best Recommendation</small>
+                            <span class="badge bg-success-light text-success fw-bold px-3 py-1 rounded-pill">Rice</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-light-gradient">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title fw-bold text-dark">Core Engine Features</h2>
+            <p class="text-secondary max-width-section-p mx-auto mt-2">
+                Our optimization engine evaluates environmental variables across key dimensions.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card border-0 h-100 p-4 shadow-sm rounded-4">
+                    <div class="feature-icon bg-success-light text-success mb-3 d-inline-flex justify-content-center align-items-center rounded-3">
+                        <i class="bi bi-moisture fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Soil Nutrients</h5>
+                    <p class="text-muted small mb-0">
+                        Evaluates Nitrogen (N), Phosphorus (P), and Potassium (K) levels required for target crops.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card border-0 h-100 p-4 shadow-sm rounded-4">
+                    <div class="feature-icon bg-success-light text-success mb-3 d-inline-flex justify-content-center align-items-center rounded-3">
+                        <i class="bi bi-thermometer-half fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Environment</h5>
+                    <p class="text-muted small mb-0">
+                        Evaluates ambient temperature, relative humidity, soil pH levels, and average rainfall volumes.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card border-0 h-100 p-4 shadow-sm rounded-4">
+                    <div class="feature-icon bg-success-light text-success mb-3 d-inline-flex justify-content-center align-items-center rounded-3">
+                        <i class="bi bi-diagram-3 fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Machine Learning</h5>
+                    <p class="text-muted small mb-0">
+                        Uses an ensemble Random Forest classifier trained on validated agricultural records.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card border-0 h-100 p-4 shadow-sm rounded-4">
+                    <div class="feature-icon bg-success-light text-success mb-3 d-inline-flex justify-content-center align-items-center rounded-3">
+                        <i class="bi bi-lightning-charge fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Fast Predictions</h5>
+                    <p class="text-muted small mb-0">
+                        Delivers predictions immediately in milliseconds via the Flask web backend service.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="how-it-works-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title fw-bold text-dark">How It Works</h2>
+            <p class="text-secondary max-width-section-p mx-auto mt-2">
+                A simple three-step process to optimize your agricultural crop planning.
+            </p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 text-center">
+                <div class="step-badge mb-3">1</div>
+                <h5 class="fw-bold">Enter Soil & Climate Data</h5>
+                <p class="text-muted px-lg-4 small">
+                    Provide the 7 required soil nutrient and environmental parameters in the optimizer form.
+                </p>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="step-badge mb-3">2</div>
+                <h5 class="fw-bold">Model Analyzes Conditions</h5>
+                <p class="text-muted px-lg-4 small">
+                    The Random Forest classifier parses inputs against complex decision boundaries learned from data.
+                </p>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="step-badge mb-3">3</div>
+                <h5 class="fw-bold">Receive Recommendation</h5>
+                <p class="text-muted px-lg-4 small">
+                    Get an instant optimized crop recommendation tailored to maximize cultivation viability.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Crop Recommendation Form Section -->
+<section id="recommendation" class="form-section py-5 bg-light border-top border-bottom">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="card form-card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="bg-success text-white p-4 p-md-5 d-flex align-items-center">
+                        <div class="me-3 d-none d-sm-block">
+                            <i class="bi bi-sliders text-white fs-1"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-1 fw-bold">Optimizing Engine Inputs</h3>
+                            <p class="mb-0 text-white-50">Please fill out all seven agronomic parameters accurately.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 p-md-5 bg-white">
+                        <form id="predictionForm" action="/predict" method="POST" class="needs-validation" novalidate>
+                            <h5 class="fw-bold text-dark border-bottom pb-2 mb-4">
+                                <i class="bi bi-funnel text-success me-2"></i>Soil Chemistry Parameters
+                            </h5>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="N" name="N" placeholder="Nitrogen" min="0" max="150" step="any" required value="90">
+                                        <label for="N">Nitrogen (N) [mg/kg]</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Optimal: 0 to 150 mg/kg</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="P" name="P" placeholder="Phosphorus" min="5" max="150" step="any" required value="42">
+                                        <label for="P">Phosphorus (P) [mg/kg]</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Optimal: 5 to 150 mg/kg</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="K" name="K" placeholder="Potassium" min="5" max="250" step="any" required value="43">
+                                        <label for="K">Potassium (K) [mg/kg]</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Optimal: 5 to 250 mg/kg</div>
+                                </div>
+                            </div>
+                            
+                            <h5 class="fw-bold text-dark border-bottom pb-2 mb-4">
+                                <i class="bi bi-cloud-sun text-success me-2"></i>Environmental Parameters
+                            </h5>
+                            <div class="row g-4 mb-4">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="temperature" name="temperature" placeholder="Temperature" min="0" max="50" step="any" required value="20.87">
+                                        <label for="temperature">Temperature [°C]</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Range: 0.0 to 50.0 °C</div>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="humidity" name="humidity" placeholder="Humidity" min="0" max="100" step="any" required value="82.00">
+                                        <label for="humidity">Humidity [%]</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Range: 0.0 to 100.0%</div>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="ph" name="ph" placeholder="Soil pH" min="0" max="14" step="any" required value="6.50">
+                                        <label for="ph">Soil pH Level</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Range: 0.0 to 14.0</div>
+                                </div>
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="rainfall" name="rainfall" placeholder="Rainfall" min="0" max="500" step="any" required value="202.93">
+                                        <label for="rainfall">Rainfall [mm]</label>
+                                    </div>
+                                    <div class="form-text small text-muted">Range: 0.0 to 500.0 mm</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-5">
+                                <button type="submit" id="submitBtn" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow w-100-mobile">
+                                    <i class="bi bi-cpu me-1"></i> Recommend Suitable Crop
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Model Information Section -->
+<section id="model-info" class="model-info-section py-5 bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="card info-card border-0 p-4 p-md-5 rounded-4 shadow-sm bg-light">
+                    <h4 class="fw-bold text-dark mb-4 border-bottom pb-2">
+                        <i class="bi bi-shield-check text-success me-2"></i>Predictive Engine Transparency
+                    </h4>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-white rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">CLASSIFIER</span>
+                                <span class="fs-6 fw-bold text-success text-uppercase">Random Forest</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-white rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">INPUT FEATURES</span>
+                                <span class="fs-5 fw-bold text-dark">7 Parameters</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-white rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">CROP CLASSES</span>
+                                <span class="fs-5 fw-bold text-dark">22 Target Crops</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-white rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">TEST ACCURACY</span>
+                                <span class="fs-5 fw-bold text-primary">~99.55%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-0 lh-base">
+                        <strong>Disclaimer:</strong> The accuracy of 99.55% represents the test accuracy evaluated on the specific project dataset. 
+                        Recommendations are based on historical patterns learned from this data and should support, rather than replace, professional agricultural analysis and physical field assessment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

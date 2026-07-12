@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendation Result - OptiCrop{% endblock %}
+
+{% block content %}
+<!-- Crop formatting dictionary mapping -->
+{% set crop_map = {
+    'apple': 'Apple',
+    'banana': 'Banana',
+    'blackgram': 'Black Gram',
+    'chickpea': 'Chickpea',
+    'coconut': 'Coconut',
+    'coffee': 'Coffee',
+    'cotton': 'Cotton',
+    'grapes': 'Grapes',
+    'jute': 'Jute',
+    'kidneybeans': 'Kidney Beans',
+    'lentil': 'Lentil',
+    'maize': 'Maize',
+    'mango': 'Mango',
+    'mothbeans': 'Moth Beans',
+    'mungbean': 'Mung Bean',
+    'muskmelon': 'Muskmelon',
+    'orange': 'Orange',
+    'papaya': 'Papaya',
+    'pigeonpeas': 'Pigeon Peas',
+    'pomegranate': 'Pomegranate',
+    'rice': 'Rice',
+    'watermelon': 'Watermelon'
+} %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <div class="card result-card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+                <!-- Success Header -->
+                <div class="bg-success text-white p-4 p-md-5 text-center">
+                    <div class="result-success-icon mb-3">
+                        <i class="bi bi-check-circle-fill text-white fs-1"></i>
+                    </div>
+                    <span class="d-block text-white-50 small fw-bold text-uppercase mb-1">Recommended Crop</span>
+                    <h2 class="display-6 fw-bold mb-0" data-prediction="{{ prediction }}">
+                        {{ crop_map[prediction] if prediction in crop_map else prediction.title() }}
+                    </h2>
+                </div>
+                
+                <div class="p-4 p-md-5 bg-white">
+                    <h5 class="fw-bold text-dark border-bottom pb-2 mb-4">
+                        <i class="bi bi-funnel text-success me-2"></i>Analysis Parameter Summary
+                    </h5>
+                    
+                    <div class="row g-3 mb-4 text-center">
+                        <div class="col-4 col-md-4">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <span class="d-block text-muted small fw-bold">Nitrogen (N)</span>
+                                <span class="fs-5 fw-bold text-dark">{{ inputs.N }}</span>
+                                <span class="d-block text-muted small mt-1">mg/kg</span>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <span class="d-block text-muted small fw-bold">Phosphorus (P)</span>
+                                <span class="fs-5 fw-bold text-dark">{{ inputs.P }}</span>
+                                <span class="d-block text-muted small mt-1">mg/kg</span>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <span class="d-block text-muted small fw-bold">Potassium (K)</span>
+                                <span class="fs-5 fw-bold text-dark">{{ inputs.K }}</span>
+                                <span class="d-block text-muted small mt-1">mg/kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-5">
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-light rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">Temperature</span>
+                                <span class="fs-6 fw-bold text-dark">{{ inputs.temperature }} °C</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-light rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">Humidity</span>
+                                <span class="fs-6 fw-bold text-dark">{{ inputs.humidity }} %</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-light rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">Soil pH</span>
+                                <span class="fs-6 fw-bold text-dark">{{ inputs.ph }}</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <div class="p-3 bg-light rounded-3 border text-center">
+                                <span class="d-block text-muted small fw-bold">Rainfall</span>
+                                <span class="fs-6 fw-bold text-dark">{{ inputs.rainfall }} mm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-sm-row flex-column justify-content-center gap-3">
+                        <a class="btn btn-success btn-lg px-4 py-3 rounded-pill shadow-sm" href="/#recommendation">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Predict Another Crop
+                        </a>
+                        <a class="btn btn-outline-secondary btn-lg px-4 py-3 rounded-pill" href="/">
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer Panel -->
+            <div class="card border-0 p-4 rounded-4 shadow-sm bg-light-gradient">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Project Disclaimer</h6>
+                <p class="text-muted small mb-0 lh-base">
+                    Recommendations are based on decisions learned from the project dataset. They are intended for academic evaluation and should support, rather than replace, professional agricultural assessments and localized field testing.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

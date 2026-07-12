@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}About Project - OptiCrop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            
+            <!-- Page Header -->
+            <div class="text-center mb-5">
+                <h1 class="fw-bold text-dark mb-2">About OptiCrop Engine</h1>
+                <p class="lead text-secondary">Smart Agricultural Production Optimization Engine</p>
+                <hr class="w-25 mx-auto border-success border-2">
+            </div>
+
+            <!-- Objective & Problem -->
+            <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white mb-4">
+                <h3 class="fw-bold text-success mb-3"><i class="bi bi-bullseye me-2"></i>Project Objective</h3>
+                <p class="text-secondary lh-lg mb-4">
+                    OptiCrop is an agricultural decision-support engine developed to optimize crop production. By leveraging historical 
+                    soil composition and climatic datasets, the engine recommends the most suitable crop to cultivate. 
+                    This helps farmers minimize cultivation risks and maximize agricultural yields through data-driven precision farming.
+                </p>
+                
+                <h3 class="fw-bold text-success mb-3"><i class="bi bi-exclamation-octagon me-2"></i>The Problem Addressed</h3>
+                <p class="text-secondary lh-lg mb-0">
+                    Traditional farming heavily relies on historical guessing or generational habits, which are increasingly challenged by climatic 
+                    instability and soil nutrient depletion. Planting crops that do not align with soil nitrogen, phosphorus, or local rainfall 
+                    ranges leads to resource waste and poor crop yield. OptiCrop resolves this by applying supervised classification models to environmental parameters.
+                </p>
+            </div>
+
+            <!-- How It Works & Inputs -->
+            <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white mb-4">
+                <h3 class="fw-bold text-success mb-3"><i class="bi bi-gear me-2"></i>How It Works</h3>
+                <p class="text-secondary lh-lg mb-4">
+                    The system receives seven agronomic metrics from the user. It formats the metrics into a structured vector 
+                    and feeds it into a serialized Random Forest classifier. The classifier computes optimal decision paths based on 22 target categories and returns the class with the highest probability.
+                </p>
+                
+                <h3 class="fw-bold text-success mb-3"><i class="bi bi-list-task me-2"></i>Input Parameters</h3>
+                <div class="row g-3 text-secondary mb-0">
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">Nitrogen (N):</strong> Ratio of nitrogen in soil (0-150 mg/kg).</li>
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">Phosphorus (P):</strong> Ratio of phosphorus in soil (5-150 mg/kg).</li>
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">Potassium (K):</strong> Ratio of potassium in soil (5-250 mg/kg).</li>
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">Temperature:</strong> Ambient environment temperature (0.0-50.0 °C).</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">Humidity:</strong> Relative environmental humidity (0.0-100.0%).</li>
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">pH Level:</strong> Acidity or basicity of soil (0.0-14.0).</li>
+                            <li class="list-group-item bg-transparent px-0 border-light"><strong class="text-dark">Rainfall:</strong> Climatic rainfall volume (0.0-500.0 mm).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Machine Learning Approach -->
+            <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white mb-4">
+                <h3 class="fw-bold text-success mb-3"><i class="bi bi-cpu me-2"></i>Machine Learning Approach</h3>
+                <p class="text-secondary lh-lg mb-4">
+                    During model development, we trained and compared four standard supervised classification algorithms:
+                </p>
+                <div class="row g-4 text-center mb-4">
+                    <div class="col-sm-6 col-md-3">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <h6 class="fw-bold text-dark mb-1">K-Nearest Neighbors</h6>
+                            <span class="badge bg-secondary">Accuracy: ~97.95%</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <h6 class="fw-bold text-dark mb-1">Logistic Regression</h6>
+                            <span class="badge bg-secondary">Accuracy: ~97.27%</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <h6 class="fw-bold text-dark mb-1">Decision Tree</h6>
+                            <span class="badge bg-secondary">Accuracy: ~97.95%</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="p-3 bg-success-light rounded-3 border border-success">
+                            <h6 class="fw-bold text-success mb-1">Random Forest Classifier</h6>
+                            <span class="badge bg-success">Accuracy: ~99.55%</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-secondary lh-lg mb-0">
+                    <strong>Random Forest</strong> was selected as the candidate model because it offers the highest test accuracy, 
+                    lowest generalization gap, and excellent stability across folds ($\pm 0.61\%$). Scaling transforms were encapsulated using 
+                    a Scikit-learn Pipeline to prevent data leakage.
+                </p>
+            </div>
+
+            <!-- Limitations & Disclaimer -->
+            <div class="card border-0 p-4 rounded-4 shadow-sm bg-light-gradient">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-exclamation text-danger me-2"></i>Limitations & Disclaimers</h6>
+                <p class="text-muted small mb-0 lh-base">
+                    This engine is built as an academic CSE project. While the model achieves a test accuracy of approximately 99.55% on the project dataset, real-world agronomy depends on localized variables like soil microbiome, drainage, and seasonal weather patterns. Recommendations should support, not replace, physical field testing and professional agricultural advisory.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
