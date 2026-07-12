@@ -312,3 +312,34 @@ a:focus, button:focus, input:focus, select:focus {
         width: 100% !important;
     }
 }
+
+
+/* =========================
+   FOOTER VISIBILITY FIX
+========================= */
+
+footer {
+    background-color: #171b1f;
+    color: #ffffff;
+}
+
+footer p {
+    color: #cbd1d6 !important;
+}
+
+footer a {
+    color: #cbd1d6 !important;
+}
+
+footer a:hover {
+    color: #ffffff !important;
+}
+
+footer .text-muted {
+    color: #adb5bd !important;
+}
+
+footer .footer-bottom,
+footer .footer-bottom p {
+    color: #adb5bd !important;
+}
